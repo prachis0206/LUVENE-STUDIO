@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUVENÉ STUDIO | Digital Experiences</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --night: #07040f; --plum: #110a22; --violet: #a78bfa; --lilac: #d8b4fe; --ink: #fff; --mist: #b9b0cc; --line: rgba(216,180,254,.18); }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--night); color: var(--ink); font-family: 'Bodoni Moda', Georgia, serif; overflow-x: hidden; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--lilac); outline-offset: 4px; }
+
+/* Navigation */
+.navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 28px 7%; transition: .4s; }
+.navbar.scrolled { padding-top: 18px; padding-bottom: 18px; background: rgba(7,4,15,.85); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.logo { font-size: 22px; font-weight: 600; letter-spacing: 3px; color: var(--violet); }
+.nav-links { display: flex; gap: 38px; }
+.nav-links a { color: var(--ink); text-decoration: none; padding: 6px 0; background: linear-gradient(var(--violet), var(--violet)) left bottom / 0 1px no-repeat; transition: .35s; }
+.nav-links a:hover { color: var(--lilac); background-size: 100% 1px; }
+.menu { display: none; background: none; border: 0; width: 40px; height: 40px; cursor: pointer; }
+.menu span { display: block; width: 26px; height: 1px; margin: 8px auto; background: #fff; transition: .3s; }
+.menu[aria-expanded="true"] span:first-child { transform: translateY(4.5px) rotate(45deg); }
+.menu[aria-expanded="true"] span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+
+/* Hero */
+.hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 24px 80px; overflow: hidden; isolation: isolate; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 55% 42% at 50% 50%, rgba(7,4,15,.82), rgba(7,4,15,.45) 60%, transparent), linear-gradient(transparent 80%, var(--night)); }
+.hero h1 { font-size: clamp(46px, 9vw, 124px); font-weight: 400; line-height: 1.02; letter-spacing: -.025em; text-shadow: 0 4px 40px #07040f; }
+.hero h1 .row { display: block; animation: rise 1.3s cubic-bezier(.2,.7,.2,1) both; }
+.hero h1 .row + .row { animation-delay: .18s; }
+.hero p { max-width: 540px; margin-top: 28px; font-size: 18px; line-height: 1.8; color: #d6cfe6; animation: rise 1.2s .4s both; }
+.btn-wrap { margin-top: 38px; animation: rise 1.2s .6s both; }
+.btn { font: 600 16px 'Bodoni Moda', serif; color: #fff; padding: 18px 42px; border: 1px solid rgba(255,255,255,.3); border-radius: 40px; cursor: pointer; background: linear-gradient(100deg, #5b21b6, #9333ea, #c084fc, #5b21b6) 0 0 / 300% 100%; animation: flow 7s ease-in-out infinite alternate; transition: transform .35s, box-shadow .35s; }
+.btn:hover { transform: translateY(-4px); box-shadow: 0 0 38px rgba(168,85,247,.65); }
+#message { min-height: 28px; margin-top: 20px; color: var(--lilac); opacity: 0; transition: opacity .8s; }
+#message.show { opacity: 1; }
+@keyframes rise { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+@keyframes flow { to { background-position: 100% 0; } }
+
+/* Sections */
+section h2 { font-size: clamp(34px, 5vw, 62px); font-weight: 400; line-height: 1.12; }
+.about { display: grid; grid-template-columns: 1fr 1.3fr; gap: 7%; padding: 140px 7%; background: var(--plum); }
+.about h2 { color: var(--lilac); }
+.about p { color: var(--mist); font-size: 19px; line-height: 1.9; max-width: 62ch; }
+.about p + p { margin-top: 24px; color: var(--ink); font-style: italic; font-size: 24px; line-height: 1.6; }
+.services { padding: 130px 7%; }
+.subtitle { color: var(--mist); margin: 14px 0 60px; font-size: 18px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.card { border-bottom: 1px solid var(--line); padding-bottom: 30px; transition: border-color .4s; }
+.card:hover { border-color: var(--violet); }
+.frame { overflow: hidden; border-radius: 180px 180px 4px 4px; aspect-ratio: 4 / 5; background: var(--plum); }
+.frame img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.6) brightness(.8); transition: transform 1s, filter .6s; }
+.card:hover img { transform: scale(1.06); filter: none; }
+.card h3 { font-size: 28px; font-weight: 500; margin: 26px 0 12px; }
+.card p { color: var(--mist); line-height: 1.75; }
+
+/* Selected Work */
+.work { padding: 130px 7% 170px; background: linear-gradient(var(--night), #13092a, var(--night)); }
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 70px 48px; }
+.project:nth-child(even) { margin-top: 90px; }
+.preview { container-type: inline-size; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); padding: 7% 7% 0; transition: border-color .4s, box-shadow .4s; }
+.screen { position: relative; height: 100%; overflow: hidden; border-radius: 2cqw 2cqw 0 0; box-shadow: 0 3cqw 8cqw rgba(0,0,0,.6); transition: transform .7s; }
+.screen b, .screen strong, .screen i { position: absolute; font-weight: 400; font-style: normal; }
+.screen b { top: 4cqw; left: 5cqw; font-size: 2.4cqw; letter-spacing: .5cqw; }
+.screen strong { left: 5cqw; top: 20cqw; font-size: 6.5cqw; line-height: 1.1; }
+.project:hover .preview { border-color: var(--violet); box-shadow: 0 24px 60px rgba(124,58,237,.3); }
+.project:hover .screen { transform: translateY(-12px) scale(1.025); }
+
+.luna { background: #2b1026; } .luna .screen { background: #170b16; color: #f4dce8; }
+.luna i { right: 8cqw; bottom: 0; width: 30cqw; height: 48cqw; border-radius: 20cqw 20cqw 0 0; background: linear-gradient(160deg, #e5b6cc, #6d285b 55%, #2b1026); }
+.maison { background: #2a2233; } .maison .screen { background: #e9e0d6; color: #302532; }
+.maison i:first-of-type { right: 7cqw; top: 10cqw; width: 30cqw; height: 34cqw; background: linear-gradient(#b9a9c9, #f3d9c2); border: 1cqw solid #fff8ef; }
+.maison i:last-of-type { right: 18cqw; bottom: 5cqw; width: 40cqw; height: 14cqw; border-radius: 8cqw 8cqw 2cqw 2cqw; background: #665075; }
+.elan { background: #3a2b4d; } .elan .screen { background: linear-gradient(120deg, #eee5f7, #bba4d3); color: #30203f; }
+.elan i:first-of-type { right: 13cqw; bottom: 8cqw; width: 19cqw; height: 29cqw; border-radius: 4cqw; background: linear-gradient(90deg, #8061a0, #e8d8f5 45%, #765594); }
+.elan i:last-of-type { right: 18.5cqw; bottom: 37cqw; width: 8cqw; height: 8cqw; background: #30203f; }
+.nova { background: #15193b; } .nova .screen { background: #090b1d; color: #fff; }
+.nova strong { top: 12cqw; }
+.nova i { bottom: 5cqw; width: 23cqw; height: 24cqw; background: linear-gradient(150deg, #8b5cf6, #1e1b4b); }
+.nova i:nth-of-type(1) { left: 5cqw; } .nova i:nth-of-type(2) { left: 31cqw; height: 29cqw; } .nova i:nth-of-type(3) { left: 57cqw; }
+
+.project .tag { display: inline-block; margin-top: 26px; padding: 5px 14px; border: 1px solid var(--line); border-radius: 20px; font-size: 13px; color: var(--lilac); }
+.project h3 { font-size: clamp(26px, 3vw, 38px); font-weight: 400; margin: 14px 0 6px; }
+.project .category { color: var(--violet); font-style: italic; }
+.project .desc { color: var(--mist); line-height: 1.75; margin: 12px 0 22px; }
+.view { background: none; border: 0; border-bottom: 1px solid var(--violet); padding: 6px 0; color: #fff; font: 500 16px 'Bodoni Moda', serif; cursor: pointer; transition: .3s; }
+.view:hover { color: var(--lilac); letter-spacing: 1px; }
+dialog { margin: auto; width: min(90%, 520px); padding: 42px; background: var(--plum); color: #fff; border: 1px solid var(--violet); }
+dialog::backdrop { background: rgba(7,4,15,.85); }
+dialog h3 { font-size: 34px; font-weight: 400; }
+dialog p { margin: 16px 0 26px; color: var(--mist); line-height: 1.8; }
+
+.contact { text-align: center; padding: 140px 7%; background: radial-gradient(ellipse at 50% 120%, #3b1470, var(--plum) 65%); }
+.contact p { color: var(--mist); font-size: 19px; line-height: 1.8; margin: 22px 0 40px; }
+.contact-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; }
+.contact-buttons a { color: #fff; text-decoration: none; padding: 17px 36px; border: 1px solid var(--violet); border-radius: 40px; transition: .35s; }
+.contact-buttons a:hover { background: #7c3aed; transform: translateY(-4px); box-shadow: 0 12px 34px rgba(124,58,237,.45); }
+footer { text-align: center; padding: 34px 20px; color: #8f86a5; border-top: 1px solid var(--line); }
+
+/* Scroll reveal (only hides content when JavaScript runs) */
+.js .reveal { opacity: 0; translate: 0 44px; transition: opacity 1s, translate 1s, border-color .4s; }
+.js .reveal.active { opacity: 1; translate: 0 0; }
+
+@media (max-width: 850px) {
+  .about, .cards, .gallery { grid-template-columns: 1fr; }
+  .about { gap: 32px; padding-top: 90px; padding-bottom: 90px; }
+  .cards { max-width: 440px; margin: auto; text-align: left; }
+  .services { text-align: center; }
+  .gallery { gap: 64px; max-width: 620px; margin: auto; }
+  .project:nth-child(even) { margin-top: 0; }
+  .work { padding-top: 90px; padding-bottom: 100px; }
+}
+@media (max-width: 700px) {
+  .navbar { padding: 18px 22px; }
+  .navbar.open { background: #07040f; }
+  .logo { font-size: 18px; }
+  .menu { display: block; }
+  .nav-links { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: center; gap: 24px; padding: 28px; background: #07040f; visibility: hidden; opacity: 0; transition: .3s; }
+  .navbar.open .nav-links { visibility: visible; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">LUVENÉ STUDIO</div>
+  <button class="menu" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <canvas id="silk" aria-hidden="true"></canvas>
+  <h1><span class="row">We Create</span><span class="row">Digital Magic.</span></h1>
+  <p>We build beautiful digital experiences that help brands stand out from the crowd.</p>
+  <div class="btn-wrap"><button class="btn" type="button" onclick="showMessage()">Explore Our Work →</button></div>
+  <p id="message" role="status"></p>
+</section>
+
+<section class="about" id="about">
+  <h2 class="reveal">About LUVENÉ</h2>
+  <div class="reveal">
+    <p>We are a creative digital studio passionate about building beautiful websites, creating memorable designs, and helping businesses grow in the digital world.</p>
+    <p>Our mission is simple: turn your ideas into extraordinary digital experiences.</p>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2 class="reveal">What We Do</h2>
+  <p class="subtitle reveal">We turn creative ideas into reality.</p>
+  <div class="cards">
+    <article class="card reveal">
+      <div class="frame"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600" alt="Web development"></div>
+      <h3>Web Development</h3>
+      <p>We build beautiful and modern websites for growing businesses.</p>
+    </article>
+    <article class="card reveal">
+      <div class="frame"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=600" alt="Creative design"></div>
+      <h3>Creative Design</h3>
+      <p>We create stunning digital experiences that people remember.</p>
+    </article>
+    <article class="card reveal">
+      <div class="frame"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600" alt="Digital growth"></div>
+      <h3>Digital Growth</h3>
+      <p>We help brands grow and reach more customers online.</p>
+    </article>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <h2 class="reveal">Selected Work</h2>
+  <p class="subtitle reveal">Concept designs exploring what we could create for different brands.</p>
+  <div class="gallery">
+    <article class="project reveal">
+      <div class="preview luna" aria-hidden="true"><div class="screen"><b>LUNA VELORA</b><strong>After<br>Dusk</strong><i></i></div></div>
+      <span class="tag">Concept design</span>
+      <h3>LUNA VELORA</h3>
+      <p class="category">Luxury Fashion E-commerce</p>
+      <p class="desc">An editorial online boutique where each collection unfolds like a magazine story.</p>
+      <button class="view" type="button">View Project</button>
+    </article>
+    <article class="project reveal">
+      <div class="preview maison" aria-hidden="true"><div class="screen"><b>MAISON LIVING</b><strong>Rooms<br>that breathe</strong><i></i><i></i></div></div>
+      <span class="tag">Concept design</span>
+      <h3>Maison Living</h3>
+      <p class="category">Interior Design Studio</p>
+      <p class="desc">A calm, spacious portfolio that lets interiors, materials and light lead.</p>
+      <button class="view" type="button">View Project</button>
+    </article>
+    <article class="project reveal">
+      <div class="preview elan" aria-hidden="true"><div class="screen"><b>ÉLAN SKIN</b><strong>Quiet<br>radiance</strong><i></i><i></i></div></div>
+      <span class="tag">Concept design</span>
+      <h3>ÉLAN SKIN</h3>
+      <p class="category">Luxury Skincare Brand</p>
+      <p class="desc">A soft, ritual-led shopping experience built around texture and simplicity.</p>
+      <button class="view" type="button">View Project</button>
+    </article>
+    <article class="project reveal">
+      <div class="preview nova" aria-hidden="true"><div class="screen"><b>NOVA CREATIVE</b><strong>Ideas in orbit</strong><i></i><i></i><i></i></div></div>
+      <span class="tag">Concept design</span>
+      <h3>NOVA CREATIVE</h3>
+      <p class="category">Business Website</p>
+      <p class="desc">A confident, structured website that presents services clearly and invites enquiries.</p>
+      <button class="view" type="button">View Project</button>
+    </article>
+  </div>
+</section>
+
+<dialog id="projectDialog" aria-labelledby="dialogTitle">
+  <h3 id="dialogTitle"></h3>
+  <p id="dialogText"></p>
+  <form method="dialog"><button class="view">Close</button></form>
+</dialog>
+
+<section class="contact" id="contact">
+  <div class="reveal">
+    <h2>Let's Work Together!</h2>
+    <p>Have a project in mind? We'd love to hear from you.</p>
+    <div class="contact-buttons">
+      <a href="https://wa.me/918861823028" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a href="mailto:prachis6575@gmail.com">Send an Email</a>
+    </div>
+  </div>
+</section>
+
+<footer><p>©️ 2026 LUVENÉ STUDIO. Made with ❤️</p></footer>
+
+<script>
+function showMessage() {
+  const message = document.getElementById("message");
+  message.innerText = "Welcome! Thanks for visiting Creative Studio ❤️";
+  message.classList.add("show");
+}
+
+/* Project overview */
+const dialog = document.getElementById("projectDialog");
+document.querySelectorAll(".project .view").forEach(button => button.addEventListener("click", () => {
+  const card = button.closest(".project");
+  document.getElementById("dialogTitle").textContent = card.querySelector("h3").textContent;
+  document.getElementById("dialogText").textContent =
+    "Concept design · " + card.querySelector(".category").textContent + ". " + card.querySelector(".desc").textContent;
+  dialog.showModal();
+}));
+
+/* Navigation */
+const navbar = document.querySelector(".navbar");
+const menu = document.querySelector(".menu");
+function setMenu(open) {
+  navbar.classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", open);
+}
+menu.addEventListener("click", () => setMenu(!navbar.classList.contains("open")));
+document.querySelectorAll(".nav-links a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+window.addEventListener("scroll", () => navbar.classList.toggle("scrolled", window.scrollY > 30));
+
+/* Scroll reveal */
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("active");
+      observer.unobserve(entry.target);
+    }
+  }), { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+}
+
+/* Silk aurora */
+const canvas = document.getElementById("silk");
+const ctx = canvas.getContext("2d");
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let w, h, visible = true;
+
+/* y = height, a = wave size, t = thickness, s = speed, p = phase, c = colour */
+const ribbons = [
+  { y: .20, a: .11, t: .15, s: .16,  p: 0,   c: "147,51,234" },
+  { y: .34, a: .15, t: .08, s: -.12, p: 2.1, c: "192,132,252" },
+  { y: .72, a: .13, t: .17, s: .11,  p: 4.0, c: "124,58,237" },
+  { y: .84, a: .09, t: .10, s: -.17, p: 1.2, c: "216,180,254" }
+];
+
+function drawRibbon(r, time) {
+  const phase = time * r.s + r.p;
+  const points = [];
+  for (let i = 0; i <= 90; i++) {
+    const u = i / 90;
+    const x = u * (w + 100) - 50;
+    const mid = h * (r.y + r.a * Math.sin(u * 4.6 + phase) + r.a * .45 * Math.sin(u * 9.3 - phase * 1.4));
+    /* a changing, sometimes negative width creates the silk twists */
+    const half = h * r.t * (Math.sin(u * 5.4 - phase * .9 + r.p) * .8 + .25 * Math.sin(u * 11 + phase));
+    points.push([x, mid, half]);
+  }
+
+  function path(k) {
+    points.forEach(([x, mid, half], i) => {
+      const y = mid + half * k + Math.sin(i * .09 + k * 3 + phase) * h * .012;
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    });
+  }
+
+  /* light reflection that drifts along the fabric */
+  const shine = .5 + .38 * Math.sin(phase * .8);
+  const light = ctx.createLinearGradient(0, 0, w, 0);
+  light.addColorStop(0, `rgba(${r.c},0)`);
+  light.addColorStop(shine * .6, `rgba(${r.c},.55)`);
+  light.addColorStop(shine, "rgba(245,232,255,.95)");
+  light.addColorStop(shine + (1 - shine) * .4, `rgba(${r.c},.6)`);
+  light.addColorStop(1, `rgba(${r.c},.05)`);
+
+  /* translucent layers of fabric */
+  ctx.fillStyle = light;
+  [1, .65, .3].forEach(layer => {
+    ctx.globalAlpha = .09;
+    ctx.beginPath();
+    path(-layer);
+    for (let i = points.length - 1; i >= 0; i--) {
+      const [x, mid, half] = points[i];
+      ctx.lineTo(x, mid + half * layer);
+    }
+    ctx.fill();
+  });
+
+  /* fine threads */
+  ctx.strokeStyle = light;
+  ctx.lineWidth = .7;
+  ctx.globalAlpha = .2;
+  for (let k = -1; k <= 1; k += .1) {
+    ctx.beginPath(); path(k); ctx.stroke();
+  }
+
+  /* glowing edges */
+  [-1, 1].forEach(k => {
+    [[10, .05], [4, .12], [1.2, .85]].forEach(([width, alpha]) => {
+      ctx.lineWidth = width;
+      ctx.globalAlpha = alpha;
+      ctx.beginPath(); path(k); ctx.stroke();
+    });
+  });
+}
+
+function draw(ms) {
+  ctx.globalCompositeOperation = "source-over";
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "#07040f";
+  ctx.fillRect(0, 0, w, h);
+  ctx.globalCompositeOperation = "lighter";
+  ribbons.forEach(r => drawRibbon(r, ms / 1000));
+}
+
+function resize() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+  w = canvas.clientWidth;
+  h = canvas.clientHeight;
+  canvas.width = w * ratio;
+  canvas.height = h * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  draw(performance.now());
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([entry]) => visible = entry.isIntersecting).observe(canvas);
+}
+if (!still) {
+  (function animate(ms) {
+    if (visible) draw(ms || 0);
+    requestAnimationFrame(animate);
+  })();
+}
+</script>
+</body>
+</html>
